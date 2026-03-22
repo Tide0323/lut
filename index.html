@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>兰州理工大学教务系统</title>
+    <link rel="stylesheet" href="cssstyle.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部信息栏 -->
+        <div class="top-bar">
+            <div class="school-info">
+                <div class="logo">
+                    <img src=".\image\imageslogo.png" alt="兰州理工大学" class="logo-img">
+                    <div class="logo-text">
+                        <h1>兰州理工大学教务系统</h1>
+                        <h2>LANZHOU UNIVERSITY OF TECHNOLOGY</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主内容区域 -->
+        <div class="main-content">
+            <!-- 左侧：校园信息和功能 -->
+            <div class="campus-card">
+                <h2 class="campus-title">
+                    <i class="fas fa-university"></i> 兰州理工大学
+                </h2>
+                <div class="campus-img">
+                    <img src=".\image\imagescampus.jpg" alt="兰州理工大学校园" class="campus-photo">
+                    <div class="img-overlay">
+                        <span>🏫</span>
+                        <p>兰州理工大学校园</p>
+                    </div>
+                </div>
+                <p class="campus-desc">
+                    兰州理工大学是国家"中西部高校基础能力建设工程"重点建设高校，位于甘肃省兰州市，是一所以工为主，多学科协调发展的综合性大学。
+                </p>
+                
+                <h3 class="features-title">
+                    <i class="fas fa-star"></i> 系统功能
+                </h3>
+                <div class="features">
+                    <div class="feature-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>选课管理</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>成绩查询</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-user-graduate"></i>
+                        <span>学籍管理</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-book-open"></i>
+                        <span>教学安排</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：登录注册区域 -->
+            <div id="authArea" class="auth-card">
+                <!-- 标签切换 -->
+                <div class="tab-container">
+                    <button class="tab active" data-tab="login">
+                        <i class="fas fa-sign-in-alt"></i> 登录
+                    </button>
+                    <button class="tab" data-tab="register">
+                        <i class="fas fa-user-plus"></i> 注册
+                    </button>
+                </div>
+
+                <!-- 消息提示 -->
+                <div id="message" class="message"></div>
+
+                <!-- 登录表单 -->
+                <form id="loginForm" class="form-container active">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-user"></i> 学号/用户名
+                        </label>
+                        <input type="text" id="loginUsername" class="form-control" 
+                               placeholder="请输入学号或用户名" autocomplete="username">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-lock"></i> 密码
+                        </label>
+                        <div class="password-wrapper">
+                            <input type="password" id="loginPassword" class="form-control" 
+                                   placeholder="请输入密码" autocomplete="current-password">
+                            <button type="button" class="toggle-password" data-target="loginPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group form-options">
+                        <div class="remember-me">
+                            <input type="checkbox" id="rememberMe">
+                            <label for="rememberMe">记住我</label>
+                        </div>
+                        <a href="#" class="forgot-password" onclick="showForgotPassword()">
+                            忘记密码？
+                        </a>
+                    </div>
+                    
+                    <button type="button" class="btn btn-primary" onclick="login()">
+                        <i class="fas fa-sign-in-alt"></i> 登录系统
+                    </button>
+                </form>
+
+                <!-- 注册表单 -->
+                <form id="registerForm" class="form-container">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-id-card"></i> 学号
+                        </label>
+                        <input type="text" id="regStudentId" class="form-control" 
+                               placeholder="请输入12位学号" pattern="[0-9]{12}" maxlength="12">
+                        <div class="form-hint">请输入12位数字学号</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-user"></i> 真实姓名
+                        </label>
+                        <input type="text" id="regName" class="form-control" 
+                               placeholder="请输入真实姓名">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-key"></i> 设置密码
+                        </label>
+                        <div class="password-wrapper">
+                            <input type="password" id="regPassword" class="form-control" 
+                                   placeholder="至少6位，包含字母和数字" 
+                                   pattern="^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*#?&]{6,}$">
+                            <button type="button" class="toggle-password" data-target="regPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="form-hint">密码至少6位，需包含字母和数字</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-check-circle"></i> 确认密码
+                        </label>
+                        <div class="password-wrapper">
+                            <input type="password" id="regConfirmPassword" class="form-control" 
+                                   placeholder="请再次输入密码">
+                            <button type="button" class="toggle-password" data-target="regConfirmPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="btn btn-primary" onclick="register()">
+                        <i class="fas fa-user-plus"></i> 立即注册
+                    </button>
+                </form>
+            </div>
+
+            <!-- 欢迎页面 -->
+            <div id="welcomePage" class="welcome-page">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h2 id="welcomeName">欢迎！</h2>
+                    <p>学号：<span id="welcomeId"></span> | 状态：已登录</p>
+                    <div class="user-details">
+                        <span><i class="fas fa-calendar"></i> 2026-2027学年</span>
+                        <span><i class="fas fa-building"></i> 计算机与人工智能学院</span>
+                    </div>
+                </div>
+                
+                <h3 class="section-title">
+                    <i class="fas fa-th-large"></i> 系统功能
+                </h3>
+                <div class="functions">
+                    <div class="function-card" onclick="alert('选课管理功能\n开放时间：8:00-22:00\n选课阶段：第1-2周')">
+                        <div class="function-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <h4>选课管理</h4>
+                        <p>在线选课、退课</p>
+                        <div class="function-badge">开放中</div>
+                    </div>
+                    
+                    <div class="function-card" onclick="alert('成绩查询功能\n可查询本学期成绩\n历史成绩查询请到教务处')">
+                        <div class="function-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4>成绩查询</h4>
+                        <p>查看成绩、排名</p>
+                        <div class="function-badge">最新</div>
+                    </div>
+                    
+                    <div class="function-card" onclick="alert('学籍管理功能\n个人信息维护\n学籍状态查询')">
+                        <div class="function-icon">
+                            <i class="fas fa-user-edit"></i>
+                        </div>
+                        <h4>学籍管理</h4>
+                        <p>个人信息维护</p>
+                    </div>
+                    
+                    <div class="function-card" onclick="alert('教学安排功能\n课表查询\n考试安排')">
+                        <div class="function-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h4>教学安排</h4>
+                        <p>课表、考试安排</p>
+                    </div>
+                </div>
+                
+                <div class="logout-section">
+                    <button class="btn btn-secondary" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> 退出登录
+                    </button>
+                    <div class="system-info">
+                        <p><i class="fas fa-info-circle"></i> 系统版本：v2.0 | 最后登录：<span id="lastLogin"></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="footer">
+            <div class="footer-content">
+                <p>© 2026 兰州理工大学 版权所有</p>
+                <p>技术支持：丁森严 | 学号：230162401008</p>
+                <p class="contact-info">
+                    <i class="fas fa-phone"></i> 0931-2976000 | 
+                    <i class="fas fa-envelope"></i> support@lut.edu.cn
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 加载外部JavaScript -->
+    <script src="jsmain.js"></script>
+</body>
+</html>
